@@ -27,7 +27,7 @@ jobs:
         run: mvn -e --batch-mode clean install
       - name: Frontend tests with coverage
         working-directory: cloud-hello-web
-        run: npx vitest run --coverage
+        run: npm run test:coverage
       - name: Cache SonarCloud packages
         uses: actions/cache@v4
         with:
