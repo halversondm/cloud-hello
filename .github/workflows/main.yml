@@ -25,6 +25,9 @@ jobs:
           node-version: '22'
       - name: Build with Maven
         run: mvn -e --batch-mode clean install
+      - name: Frontend tests with coverage
+        working-directory: cloud-hello-web
+        run: npx vitest run --coverage
       - name: Cache SonarCloud packages
         uses: actions/cache@v4
         with:
@@ -41,3 +44,4 @@ jobs:
           -Dsonar.projectKey=halversondm_cloud-hello
           -Dsonar.organization=halversondm
           -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/cloud-hello-web/coverage/lcov.info
