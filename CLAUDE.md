@@ -9,7 +9,7 @@ Maven multi-module project (`pom.xml` aggregator):
 
 ## Build and test
 - Full build: `mvn -B clean verify`
-- Frontend only (in `cloud-hello-web`): `npm ci && npm run build && npx vitest run`
+- Frontend only (in `cloud-hello-web`): `npm ci && npm run build && npm run test:coverage` (writes `coverage/lcov.info`)
 
 ## Conventions
 - `cloud-hello-web/package.json` uses `*` ranges; actual versions are pinned by `package-lock.json`. Update the lockfile (`npm update`, `npm audit fix`) to change them.

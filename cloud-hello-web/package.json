@@ -11,6 +11,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "*",
+    "@vitest/coverage-v8": "*",
     "jsdom": "*",
     "vite": "*",
     "vitest": "*"
@@ -19,6 +20,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage"
   }
 }
